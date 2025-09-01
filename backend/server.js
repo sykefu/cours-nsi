@@ -12,6 +12,12 @@ console.log(PORT)
 app.use(cors()); // Allows cross-origin requests (from your future front-end)
 app.use(express.json()); // Allows the server to accept JSON in the body of requests
 app.use(express.static('public')) // Allows to acces the public directory from the web
+
+// --- API ROUTES ---
+
+const lessonsRouter = require('./routes/lessons')
+app.use('/api/lessons', lessonsRouter)
+
 // --- Database Connection ---
 const uri = process.env.MONGODB;
 mongoose.connect(uri);

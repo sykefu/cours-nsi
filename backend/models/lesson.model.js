@@ -1,4 +1,4 @@
-const mongoos = require('mongoose');
+const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 
 const lessonSchema = new Schema({
@@ -22,12 +22,8 @@ const lessonSchema = new Schema({
     },
     filePath: {
         type: String,
-        required: function() { return this.type === 'pdf' || this.type === 'video';}
-    },
-    content: {
-      type: String,
-      required: function() { return this.type === 'html'; } // Content is required for HTML type
-    },
+        required: true //function() { return this.type === 'pdf' || this.type === 'video';}
+    }
 },
 {
     timestamps: true,

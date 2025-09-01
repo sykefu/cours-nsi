@@ -50,6 +50,31 @@ router.post('/', async (req, res) => {
     }
 });
 
+router.patch('/:id', async(req, res) => {
+    try{
+        const updatedLesson = await Lesson.findByIdAndUpdate(req.params.id,req.body,{new: true, runValidators: true})
+        if(!updatedLesson) {
+            return res.status(404).json('Error: Lesson not found.');
+        } 
+        res.json({ message: 'Lesson updated successfully!', lesson: updatedLesson });
+    }catch(err){
+        res.status(400).json('Error: '+ err);
+    }
+    
+
+});
+
+router.delete('/:id', async(req,res) => {
+    try{
+        const deletedLesson = await Lesson.findByIdAndDelete(req.params.id);
+        if(!deletedLesson) {
+            return res.status(404).json('Error: Lesson not found.');
+        } 
+        res.json({ message: 'Lesson deleted successfully!', lesson: deletedLesson });
+    }catch(err){
+        res.status(400).json('Error: '+ err);
+    }
+});
 
 // Don't forget to export
 module.exports = router
