@@ -17,6 +17,8 @@ app.use(express.static('public')) // Allows to acces the public directory from t
 
 const lessonsRouter = require('./routes/lessons')
 app.use('/api/lessons', lessonsRouter)
+const usersRouter = require('./routes/users')
+app.use('/api/users', usersRouter)
 
 // --- Database Connection ---
 const uri = process.env.MONGODB;
